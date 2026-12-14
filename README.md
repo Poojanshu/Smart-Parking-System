@@ -1,197 +1,133 @@
-# 🚗 Smart Parking System using Arduino
+# 🚗 Smart Parking Management System
 
-## 📌 Project Overview
+A web-based Smart Parking Management System designed to simplify parking slot management, online booking, simulated payments, and QR-based parking verification.
 
-The **Smart Parking System** is an intelligent parking management solution designed to automate vehicle entry and parking slot monitoring. The system uses an **Ultrasonic Sensor** to detect approaching vehicles and automatically opens a **Servo Motor Gate** when space is available. LEDs indicate parking slot status, helping drivers quickly identify vacant spaces.
+The project provides separate dashboards for users and administrators, making parking management easier, faster, and more organized.
 
-This project demonstrates the practical application of **IoT, Embedded Systems, and Automation** concepts in modern parking management.
+## 🌟 Features
 
----
+### 👤 User Features
+- User registration and login
+- Forgot password and password reset
+- View available parking slots
+- Book parking slots
+- View booking history
+- Cancel bookings
+- Simulated payment through UPI, Debit/Credit Card, and Cash
+- Generate QR code parking passes
 
-## 🎯 Objectives
+### 🛠️ Admin Features
+- Admin login and dashboard
+- View parking and booking statistics
+- Manage parking slots
+- View all bookings
+- Scan and verify QR parking passes
 
-* Automate parking gate operation.
-* Detect vehicle presence using sensors.
-* Display parking slot availability.
-* Reduce human intervention in parking management.
-* Improve parking efficiency and user experience.
+### 💳 Payment System
+- Simulated payment processing
+- Multiple payment methods
+- Automatic booking confirmation after successful demo payment
+- No real money is deducted
 
----
+## 🧰 Technologies Used
 
-## 🛠 Components Used
+| Frontend | Backend | Database |
+|---|---|---|
+| React.js | Node.js | MongoDB |
+| CSS | Express.js | Mongoose |
+| JavaScript | JWT Authentication | |
+| Axios | bcryptjs | |
 
-| Component                   | Quantity    |
-| --------------------------- | ----------- |
-| Arduino UNO                 | 1           |
-| Ultrasonic Sensor (HC-SR04) | 1           |
-| Servo Motor (SG90)          | 1           |
-| LEDs (Red & Green)          | 2           |
-| Resistors (220Ω)            | 2           |
-| Jumper Wires                | As Required |
-| Breadboard                  | 1           |
-| LCD Display (Optional)      | 1           |
-| Power Supply                | 1           |
+**Additional Libraries:**
+- QRCode React
+- html5-qrcode
+- Nodemailer
 
----
+## 📁 Project Structure
 
-## ⚙️ Working Principle
+```text
+Smart-Parking-System/
+│
+├── backend/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── api.js
+│   │   └── main.jsx
+│   └── package.json
+│
+├── .gitignore
+└── README.md
+```
 
-### Vehicle Detection
+## ⚙️ Installation and Setup
 
-The ultrasonic sensor continuously measures the distance in front of the parking gate.
+### 1. Clone the Repository
 
-### Gate Opening
+```bash
+git clone https://github.com/Poojanshu/Smart-Parking-System.git
+```
 
-When a vehicle is detected within the predefined distance range:
+### 2. Navigate to the Project
 
-* The servo motor rotates.
-* The parking gate opens automatically.
+```bash
+cd Smart-Parking-System
+```
 
-### Parking Status Indication
+### 3. Set Up the Backend
 
-* 🟢 **Green LED ON** → Parking slot available.
-* 🔴 **Red LED ON** → Parking slot occupied.
+```bash
+cd backend
+npm install
+```
 
-### Gate Closing
+Create a `.env` file inside the backend folder and configure your MongoDB connection, JWT secret, and email credentials according to the environment variable names used in your backend code.
 
-After a predefined delay, the servo motor returns to its original position, automatically closing the gate.
+Never upload your `.env` file to GitHub.
 
----
+Start the backend:
 
-## 🔌 Circuit Connections
+```bash
+node server.js
+```
 
-### Ultrasonic Sensor
+### 4. Set Up the Frontend
 
-| HC-SR04 Pin | Arduino Pin    |
-| ----------- | -------------- |
-| VCC         | 5V             |
-| GND         | GND            |
-| TRIG        | Digital Pin 9  |
-| ECHO        | Digital Pin 10 |
+Open another terminal:
 
-### Servo Motor
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-| Servo Wire | Arduino Pin   |
-| ---------- | ------------- |
-| Signal     | Digital Pin 6 |
-| VCC        | 5V            |
-| GND        | GND           |
+Open the local URL displayed by Vite in your browser.
 
-### LEDs
+## 🔐 Security Notes
 
-| LED       | Arduino Pin   |
-| --------- | ------------- |
-| Green LED | Digital Pin 2 |
-| Red LED   | Digital Pin 3 |
+- Passwords are hashed before storage.
+- JWT is used for authentication.
+- Environment variables are used for sensitive configuration.
+- Never share database passwords, email app passwords, or secret keys publicly.
 
----
+## 💡 Project Purpose
 
-## 💻 Software Used
+This project demonstrates how modern web technologies can be used to develop a parking management solution with authentication, booking management, QR code verification, and payment simulation.
 
-* Arduino IDE
-* Proteus Design Suite (Simulation)
-* Embedded C Programming
+## ⚠️ Disclaimer
 
----
+This project is developed for educational and demonstration purposes. The payment functionality is simulated and is not connected to a real payment gateway.
 
-## 🚀 Features
-
-✅ Automatic vehicle detection
-
-✅ Automatic gate opening and closing
-
-✅ Parking slot availability indication
-
-✅ Low-cost implementation
-
-✅ Easy to install and maintain
-
-✅ Suitable for malls, offices, colleges, and residential societies
-
----
-
-## 📊 System Flow
-
-1. Start System
-2. Ultrasonic Sensor monitors vehicle distance
-3. Vehicle detected?
-
-   * No → Continue monitoring
-   * Yes → Open gate
-4. Green LED indicates available slot
-5. Vehicle enters parking area
-6. Gate closes automatically
-7. Update parking status
-
----
-
-## 📷 Project Demonstration
-
-### Gate Closed
-
-* No vehicle detected
-* Servo at 0°
-
-### Vehicle Detected
-
-* Ultrasonic sensor senses vehicle
-* Servo rotates to 90°
-* Gate opens automatically
-
-### Vehicle Entered
-
-* Servo returns to 0°
-* Gate closes automatically
-
----
-
-## 🎓 Learning Outcomes
-
-Through this project, I learned:
-
-* Arduino Programming
-* Sensor Interfacing
-* Servo Motor Control
-* Embedded System Design
-* Circuit Simulation using Proteus
-* Automation Techniques
-
----
-
-## 🔮 Future Enhancements
-
-* Multiple parking slot monitoring
-* LCD display for available spaces
-* IoT-based remote monitoring
-* Mobile application integration
-* RFID-based vehicle authentication
-* Cloud database for parking records
-
----
-
-## 📚 Applications
-
-* Shopping Malls
-* Smart Cities
-* Corporate Offices
-* Educational Institutions
-* Airports
-* Residential Complexes
-
----
-
-## 👨‍💻 Author
+## 👨‍💻 Developer
 
 **Poojanshu Sharma**
 
-Electronics & Communication Engineering Student
-
-Passionate about Embedded Systems, IoT, Automation, and Smart Technologies.
-
----
-
-## ⭐ If you found this project useful
-
-Please consider giving this repository a **Star ⭐** and sharing it with others.
-
-~ Poojanshu
+⭐ If you find this project interesting, consider giving the repository a star!
