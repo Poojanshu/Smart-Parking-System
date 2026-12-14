@@ -1,16 +1,133 @@
-# React + Vite
+# 🚗 Smart Parking Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A web-based Smart Parking Management System designed to simplify parking slot management, online booking, simulated payments, and QR-based parking verification.
 
-Currently, two official plugins are available:
+The project provides separate dashboards for users and administrators, making parking management easier, faster, and more organized.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🌟 Features
 
-## React Compiler
+### 👤 User Features
+- User registration and login
+- Forgot password and password reset
+- View available parking slots
+- Book parking slots
+- View booking history
+- Cancel bookings
+- Simulated payment through UPI, Debit/Credit Card, and Cash
+- Generate QR code parking passes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🛠️ Admin Features
+- Admin login and dashboard
+- View parking and booking statistics
+- Manage parking slots
+- View all bookings
+- Scan and verify QR parking passes
 
-## Expanding the Oxlint configuration
+### 💳 Payment System
+- Simulated payment processing
+- Multiple payment methods
+- Automatic booking confirmation after successful demo payment
+- No real money is deducted
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🧰 Technologies Used
+
+| Frontend | Backend | Database |
+|---|---|---|
+| React.js | Node.js | MongoDB |
+| CSS | Express.js | Mongoose |
+| JavaScript | JWT Authentication | |
+| Axios | bcryptjs | |
+
+**Additional Libraries:**
+- QRCode React
+- html5-qrcode
+- Nodemailer
+
+## 📁 Project Structure
+
+```text
+Smart-Parking-System/
+│
+├── backend/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── api.js
+│   │   └── main.jsx
+│   └── package.json
+│
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Poojanshu/Smart-Parking-System.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd Smart-Parking-System
+```
+
+### 3. Set Up the Backend
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside the backend folder and configure your MongoDB connection, JWT secret, and email credentials according to the environment variable names used in your backend code.
+
+Never upload your `.env` file to GitHub.
+
+Start the backend:
+
+```bash
+node server.js
+```
+
+### 4. Set Up the Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL displayed by Vite in your browser.
+
+## 🔐 Security Notes
+
+- Passwords are hashed before storage.
+- JWT is used for authentication.
+- Environment variables are used for sensitive configuration.
+- Never share database passwords, email app passwords, or secret keys publicly.
+
+## 💡 Project Purpose
+
+This project demonstrates how modern web technologies can be used to develop a parking management solution with authentication, booking management, QR code verification, and payment simulation.
+
+## ⚠️ Disclaimer
+
+This project is developed for educational and demonstration purposes. The payment functionality is simulated and is not connected to a real payment gateway.
+
+## 👨‍💻 Developer
+
+**Poojanshu Sharma**
+
+⭐ If you find this project interesting, consider giving the repository a star!
